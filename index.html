@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青パック リーディング 解答・解説 重要語句復習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        @media (min-width: 640px) {
+            .card { padding: 32px; }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: #0ea5e9; color: white; }
+        .btn-primary:hover { background: #0284c7; }
+        .btn-secondary { background: white; color: #475569; border: 1px solid #e2e8f0; }
+        .btn-green { background: #10b981; color: white; }
+        .btn-red { background: #ef4444; color: white; }
+        .btn-orange { background: #f97316; color: white; }
+        .btn-disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+        
+        .hidden { display: none !important; }
+        
+        .quiz-option {
+            border: 2px solid #f1f5f9;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        .quiz-option:hover { border-color: #0ea5e9; background-color: #f0f9ff; }
+        .quiz-option.correct { border-color: #10b981; background-color: #d1fae5; color: #065f46; }
+        .quiz-option.incorrect { border-color: #ef4444; background-color: #fee2e2; color: #991b1b; }
+        
+        #mic-icon.recording { animation: pulse 1.5s infinite; color: white; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .word-checkbox {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #0ea5e9;
+            border-radius: 0.25rem;
+            border-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 sm:p-8">
+        <header class="text-center mb-10">
+            <div class="inline-block p-2 bg-white rounded-2xl shadow-sm mb-4">
+                <span class="px-3 py-1 bg-brand-100 text-brand-600 rounded-lg text-xs font-bold tracking-wider uppercase">Study App</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                <span class="text-brand-600">青パック リーディング 解答・解説</span><br>
+                重要語句復習
+            </h1>
+        </header>
+
+        <!-- Setup Section -->
+        <section id="setup-section" class="card space-y-8 animate-fade-in">
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-brand-100 text-brand-600 text-sm mr-3">1</span>
+                        学習する単語を選択
+                    </h2>
+                    <div class="flex space-x-2">
+                        <button id="select-all" class="text-xs font-medium text-brand-600 hover:text-brand-700 hover:bg-brand-50 px-3 py-1.5 rounded-lg transition">すべて選択</button>
+                        <button id="deselect-all" class="text-xs font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition">すべて解除</button>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div id="word-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[60vh] overflow-y-auto pr-2">
+                        <div class="col-span-full text-center text-slate-400 py-8">読み込み中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-brand-100 text-brand-600 text-sm mr-3">2</span>
+                    学習モードを選択
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 hover:border-brand-300 transition-all group bg-white">
+                        <input type="radio" name="mode" value="word" class="peer sr-only" checked>
+                        <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 peer-checked:border-brand-500 peer-checked:bg-brand-500 relative"></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-slate-700 peer-checked:text-brand-700">単語・フレーズのみ</span>
+                            <span class="text-xs text-slate-500 mt-1">基本的な意味を覚える</span>
+                        </div>
+                        <div class="absolute inset-0 border-2 border-transparent peer-checked:border-brand-500 rounded-xl pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 hover:border-brand-300 transition-all group bg-white">
+                        <input type="radio" name="mode" value="sentence" class="peer sr-only">
+                        <div class="w-5 h-5 border-2 border-slate-300 rounded-full mr-3 peer-checked:border-brand-500 peer-checked:bg-brand-500 relative"></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-slate-700 peer-checked:text-brand-700">例文で学習</span>
+                            <span class="text-xs text-slate-500 mt-1">文脈から推測・リスニング</span>
+                        </div>
+                        <div class="absolute inset-0 border-2 border-transparent peer-checked:border-brand-500 rounded-xl pointer-events-none"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center items-center border-t border-slate-100">
+                <button id="start-learning-btn" class="btn btn-primary w-full sm:w-auto text-lg min-w-[200px]">
+                    <i class="fas fa-play mr-2 text-sm"></i> 学習を開始
+                </button>
+                <button id="quick-test-btn" class="btn btn-orange w-full sm:w-auto text-lg">
+                    <i class="fas fa-random mr-2"></i> ランダムテスト
+                </button>
+                <button id="download-pdf-btn" class="btn btn-green w-full sm:w-auto text-lg">
+                    <i class="fas fa-file-pdf mr-2 text-white"></i> PDF作成
+                </button>
+            </div>
+        </section>
+
+        <!-- Learning Section -->
+        <section id="learning-section" class="card hidden flex flex-col h-auto min-h-[600px]">
+            <div class="flex justify-between items-center mb-6">
+                 <button id="back-to-setup-btn" class="text-sm text-slate-500 hover:text-slate-800 flex items-center transition">
+                    <i class="fas fa-arrow-left mr-2"></i> 戻る
+                </button>
+                <div class="bg-slate-100 px-4 py-1.5 rounded-full">
+                    <span id="progress-indicator" class="text-sm font-bold text-slate-600 font-mono"></span>
+                </div>
+                <div class="w-16"></div>
+            </div>
+            
+            <div class="flex-grow flex flex-col justify-center mb-8">
+                <div id="flashcard-container" class="relative w-full cursor-pointer group">
+                    <div class="relative w-full min-h-[350px] bg-white rounded-2xl border-2 border-slate-100 shadow-sm hover:border-brand-200 transition-all duration-300 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-full flex flex-col items-center">
+                            <div id="illustration-area" class="hidden mb-6 text-brand-500">
+                                <i class="fas fa-book-open text-5xl opacity-80"></i>
+                            </div>
+                            <p id="english-text" class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight select-text"></p>
+                            <div id="japanese-wrapper" class="h-auto min-h-[4rem] transition-all duration-300 opacity-0 transform translate-y-4">
+                                <p id="japanese-text" class="text-xl sm:text-2xl text-brand-600 font-medium"></p>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-8 uppercase tracking-widest">Click to reveal</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="pronunciation-feedback-container" class="mt-6 min-h-[60px]"></div>
+            </div>
+
+            <div class="mt-auto">
+                <div class="flex justify-center items-center space-x-6 mb-8">
+                    <button id="speak-btn" class="btn btn-secondary rounded-full w-14 h-14 p-0 flex items-center justify-center shadow-sm" title="音声を聞く">
+                        <i class="fas fa-volume-up text-xl"></i>
+                    </button>
+                    <button id="record-btn" class="btn btn-red rounded-full w-16 h-16 p-0 flex items-center justify-center shadow-lg" title="発音練習">
+                        <i id="mic-icon" class="fas fa-microphone text-2xl"></i>
+                    </button>
+                    <button id="play-recording-btn" class="btn btn-green btn-disabled rounded-full w-14 h-14 p-0 flex items-center justify-center shadow-sm" disabled title="自分の声を聞く">
+                        <i class="fas fa-play text-xl"></i>
+                    </button>
+                </div>
+                <audio id="recording-player" class="hidden"></audio>
+
+                <div class="flex justify-between items-center gap-2">
+                    <button id="prev-btn" class="btn btn-secondary px-4 sm:px-6"><i class="fas fa-chevron-left mr-2"></i> <span class="hidden sm:inline">前へ</span></button>
+                    <button id="start-test-btn" class="btn btn-primary flex-grow sm:flex-grow-0 px-8 shadow-md">テストへ <i class="fas fa-graduation-cap ml-2"></i></button>
+                    <button id="next-btn" class="btn btn-secondary px-4 sm:px-6"><span class="hidden sm:inline">次へ</span> <i class="fas fa-chevron-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="test-options-section" class="card hidden text-center py-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8">テスト問題数を選択</h2>
+            <div id="test-choices" class="flex flex-wrap justify-center gap-4 mb-12"></div>
+            <button id="back-to-learning-btn" class="text-slate-500 hover:text-slate-800 font-medium">戻る</button>
+        </section>
+
+        <section id="quiz-section" class="card hidden">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                 <h2 class="text-xl font-bold text-slate-800">テスト中 <span id="quiz-progress" class="ml-2 text-sm bg-brand-100 text-brand-700 px-2 py-1 rounded"></span></h2>
+                 <button id="abort-test-btn" class="text-sm text-red-500">中断</button>
+            </div>
+            <div class="mb-8 text-center">
+                <p class="text-sm text-slate-400 mb-2 uppercase">Question</p>
+                <p id="quiz-question" class="text-3xl sm:text-4xl font-bold text-slate-800 mb-8"></p>
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"></div>
+            </div>
+            <div id="feedback" class="text-center font-bold my-4 min-h-[40px] flex items-center justify-center text-lg"></div>
+            <div class="text-center h-14">
+                 <button id="next-question-btn" class="hidden btn btn-primary px-8">次へ <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </section>
+
+        <section id="results-section" class="card hidden text-center py-12">
+            <div class="mb-6"><span class="text-5xl font-bold text-brand-600" id="score-percentage"></span></div>
+            <p id="score-text" class="text-xl text-slate-600 mb-8"></p>
+            <div id="incorrect-answers-container" class="text-left bg-red-50 border border-red-100 rounded-xl p-6 mb-8 hidden">
+                <h3 class="text-lg font-bold text-red-800 mb-4">復習リスト</h3>
+                <ul id="incorrect-answers-list" class="space-y-3"></ul>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button id="restart-btn" class="btn btn-primary">もう一度</button>
+                <button id="back-to-home-btn" class="btn btn-secondary">ホーム</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="pdf-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="bg-slate-50 px-6 py-4 border-b flex justify-between items-center">
+                <h3 class="text-lg font-bold">PDF作成</h3>
+                <button id="close-modal-icon" class="text-slate-400"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6 grid grid-cols-1 gap-3">
+                <button id="download-list-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">1. 単語リスト</button>
+                <button id="download-en-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">2. 英単語テスト</button>
+                <button id="download-ja-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">3. 和訳テスト</button>
+                <button id="download-mixed-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">4. 混合テスト</button>
+                <button id="download-sentence-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">5. 例文穴埋め</button>
+                <button id="download-sentence-mixed-quiz-btn" class="p-3 border rounded-lg hover:bg-brand-50 hover:border-brand-500 text-left font-bold text-slate-700">6. 例文実戦テスト</button>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t text-right">
+                <button id="close-modal-btn" class="text-sm font-medium text-slate-500">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA EXTRACTED FROM PDF (蒼パックリーディング解答.pdf) ---
+        // Extracted English phrases starting with ◇ or ☐ and their Japanese translations
+        const vocabularyData = [
+            // Page 1
+            { english: "follow", japanese: "に従う", sentence: "You must follow the rules.", sentence_ja: "あなたはルールに従わなければならない。" },
+            { english: "thrive", japanese: "健康に育つ", sentence: "Plants thrive in this climate.", sentence_ja: "植物はこの気候で健康に育つ。" },
+            { english: "loose", japanese: "ゆるい: 固まっていない", sentence: "The soil is loose and fertile.", sentence_ja: "土はゆるく、肥沃だ。" },
+            { english: "well-drained", japanese: "水はけのよい", sentence: "This plant needs well-drained soil.", sentence_ja: "この植物は水はけのよい土壌を必要とする。" },
+            { english: "be suitable for", japanese: "に適した", sentence: "This movie is suitable for children.", sentence_ja: "この映画は子供に適している。" },
+            { english: "sufficient", japanese: "十分な", sentence: "We have sufficient food for everyone.", sentence_ja: "私たちは全員分の十分な食料を持っている。" },
+            { english: "experienced", japanese: "経験豊かな", sentence: "He is an experienced teacher.", sentence_ja: "彼は経験豊かな教師だ。" },
+            { english: "newcomer", japanese: "新参者", sentence: "He is a newcomer to the team.", sentence_ja: "彼はチームの新参者だ。" },
+            { english: "repurpose", japanese: "を再利用する", sentence: "We can repurpose these bottles.", sentence_ja: "私たちはこれらの瓶を再利用できる。" },
+            { english: "suited to", japanese: "に適した", sentence: "She is well suited to the job.", sentence_ja: "彼女はその仕事に適している。" },
+            { english: "humid", japanese: "湿気の多い", sentence: "It is hot and humid today.", sentence_ja: "今日は暑くて湿気が多い。" },
+            { english: "shallow", japanese: "浅い", sentence: "The river is shallow here.", sentence_ja: "川はここでは浅い。" },
+            { english: "nutrient-rich", japanese: "栄養豊富な", sentence: "Vegetables are nutrient-rich foods.", sentence_ja: "野菜は栄養豊富な食品だ。" },
+            { english: "ensure", japanese: "確実に～するようにする", sentence: "Please ensure that the door is locked.", sentence_ja: "ドアが施錠されていることを確実にしてください。" },
+            { english: "seek", japanese: "を求める", sentence: "They seek peace and quiet.", sentence_ja: "彼らは平和と静けさを求めている。" },
+            { english: "bright", japanese: "明るい", sentence: "The sun is bright today.", sentence_ja: "今日は太陽が明るい。" },
+            { english: "water", japanese: "に水をやる", sentence: "Don't forget to water the plants.", sentence_ja: "植物に水をやるのを忘れないで。" },
+            // Page 3
+            { english: "ask O to", japanese: "Oに～するよう求める", sentence: "I asked him to help me.", sentence_ja: "私は彼に手伝ってくれるよう求めた。" },
+            { english: "industry", japanese: "産業;業界", sentence: "The car industry is growing.", sentence_ja: "自動車産業は成長している。" },
+            { english: "innovation", japanese: "革新;導入", sentence: "Technological innovation is rapid.", sentence_ja: "技術革新は急速だ。" },
+            { english: "challenge", japanese: "難題", sentence: "This puzzle is a challenge.", sentence_ja: "このパズルは難題だ。" },
+            { english: "greatly", japanese: "大いに;非常に", sentence: "He contributed greatly to the project.", sentence_ja: "彼はプロジェクトに大いに貢献した。" },
+            { english: "patient", japanese: "患者", sentence: "The doctor examined the patient.", sentence_ja: "医師は患者を診察した。" },
+            { english: "treatment", japanese: "治療", sentence: "She is receiving medical treatment.", sentence_ja: "彼女は治療を受けている。" },
+            { english: "monitor", japanese: "を監視する", sentence: "They monitor the situation closely.", sentence_ja: "彼らは状況を綿密に監視している。" },
+            { english: "remotely", japanese: "遠くから", sentence: "He works remotely from home.", sentence_ja: "彼は自宅から遠隔で働いている。" },
+            { english: "especially", japanese: "とりわけ", sentence: "I like fruit, especially apples.", sentence_ja: "私は果物、とりわけリンゴが好きだ。" },
+            { english: "beneficial", japanese: "有益な", sentence: "Exercise is beneficial to health.", sentence_ja: "運動は健康に有益だ。" },
+            { english: "remote area", japanese: "へき地", sentence: "They live in a remote area.", sentence_ja: "彼らはへき地に住んでいる。" },
+            { english: "professional", japanese: "専門家", sentence: "He is a professional photographer.", sentence_ja: "彼はプロの写真家（専門家）だ。" },
+            { english: "diagnose", japanese: "を診断する", sentence: "The doctor diagnosed the disease.", sentence_ja: "医師はその病気を診断した。" },
+            { english: "note", japanese: "と述べる;を指摘する", sentence: "He noted that it was raining.", sentence_ja: "彼は雨が降っていると指摘した。" },
+            { english: "due to", japanese: "が原因で", sentence: "The delay was due to traffic.", sentence_ja: "遅れは交通渋滞が原因だった。" },
+            { english: "accurately", japanese: "正確に", sentence: "Please measure it accurately.", sentence_ja: "それを正確に測定してください。" },
+            { english: "leak", japanese: "を漏らす", sentence: "The pipe is leaking water.", sentence_ja: "パイプから水が漏れている。" },
+            { english: "measure", japanese: "対策", sentence: "We need safety measures.", sentence_ja: "私たちは安全対策が必要だ。" },
+            { english: "adopt", japanese: "を採用する", sentence: "They adopted a new policy.", sentence_ja: "彼らは新しい方針を採用した。" },
+            { english: "shortage", japanese: "不足", sentence: "There is a water shortage.", sentence_ja: "水不足が起きている。" },
+            { english: "that said", japanese: "そうとはいうものの", sentence: "That said, I still agree.", sentence_ja: "そうとはいうものの、私はやはり同意する。" },
+            { english: "be eager to", japanese: "～したいと思う", sentence: "He is eager to learn.", sentence_ja: "彼は学びたいと思っている（熱心だ）。" },
+            { english: "cyberattack", japanese: "サイバー攻撃", sentence: "The company suffered a cyberattack.", sentence_ja: "その会社はサイバー攻撃を受けた。" },
+            { english: "institution", japanese: "機構:組織", sentence: "It is a government institution.", sentence_ja: "それは政府の機関（組織）だ。" },
+            { english: "fall behind", japanese: "に遅れをとる", sentence: "Don't fall behind your schedule.", sentence_ja: "予定より遅れないように。" },
+            { english: "electronic medical record", japanese: "電子カルテ", sentence: "They use electronic medical records.", sentence_ja: "彼らは電子カルテを使用している。" },
+            { english: "essential", japanese: "必要不可欠な", sentence: "Water is essential for life.", sentence_ja: "水は生命に必要不可欠だ。" },
+            { english: "accessible", japanese: "手に入れやすい: 利用しやすい", sentence: "The building is wheelchair accessible.", sentence_ja: "その建物は車椅子で利用しやすい。" },
+            { english: "make use of", japanese: "を活用する", sentence: "We should make use of solar energy.", sentence_ja: "私たちは太陽エネルギーを活用すべきだ。" },
+            { english: "do more harm than good to", japanese: "に利益よりも害を与える", sentence: "This policy may do more harm than good.", sentence_ja: "この政策は利益よりも害を与えるかもしれない。" },
+            { english: "proper", japanese: "適切な", sentence: "Please use proper grammar.", sentence_ja: "適切な文法を使ってください。" },
+            { english: "familiar with", japanese: "を熟知している", sentence: "Are you familiar with this software?", sentence_ja: "あなたはこのソフトを熟知していますか？" },
+            // Page 4
+            { english: "wag", japanese: "を振る", sentence: "The dog wagged its tail.", sentence_ja: "犬は尻尾を振った。" },
+            { english: "tail", japanese: "尾: しっぽ", sentence: "The cat has a long tail.", sentence_ja: "その猫は長いしっぽを持っている。" },
+            { english: "crouch down", japanese: "しゃがむ", sentence: "He crouched down to hide.", sentence_ja: "彼は隠れるためにしゃがんだ。" },
+            { english: "gently", japanese: "やさしく", sentence: "Hold the baby gently.", sentence_ja: "赤ちゃんをやさしく抱いて。" },
+            { english: "nudge", japanese: "をそっと押す", sentence: "She nudged me with her elbow.", sentence_ja: "彼女は私を肘でそっと押した。" },
+            { english: "That was it.", japanese: "それで決まりだった", sentence: "I saw the car, and that was it.", sentence_ja: "車を見て、それで決まりだった。" },
+            { english: "weird", japanese: "奇妙な", sentence: "That's a weird story.", sentence_ja: "それは奇妙な話だ。" },
+            { english: "curl up", japanese: "体を丸める", sentence: "The cat curled up on the sofa.", sentence_ja: "猫はソファの上で体を丸めた。" },
+            { english: "beside", japanese: "の隣に;のそばに", sentence: "Sit beside me.", sentence_ja: "私の隣に座って。" },
+            { english: "settle in", japanese: "くつろぐ", sentence: "They settled in for the night.", sentence_ja: "彼らは夜にくつろいだ。" },
+            { english: "whisper", japanese: "ささやく", sentence: "She whispered a secret.", sentence_ja: "彼女は秘密をささやいた。" },
+            { english: "adoption", japanese: "養子縁組", sentence: "They are considering adoption.", sentence_ja: "彼らは養子縁組を検討している。" },
+            { english: "decision", japanese: "決定", sentence: "It was a difficult decision.", sentence_ja: "それは難しい決定だった。" },
+            { english: "form", japanese: "用紙", sentence: "Please fill out this form.", sentence_ja: "この用紙に記入してください。" },
+            { english: "on board", japanese: "(活動などに) 加わって", sentence: "Welcome on board.", sentence_ja: "チーム（活動）にようこそ（加わって）。" },
+            { english: "cautious", japanese: "慎重な", sentence: "Be cautious when driving.", sentence_ja: "運転するときは慎重に。" },
+            { english: "nod", japanese: "うなずく", sentence: "He nodded in agreement.", sentence_ja: "彼は同意してうなずいた。" },
+            { english: "weigh on", japanese: "に重くのしかかる", sentence: "The problem weighed on his mind.", sentence_ja: "その問題は彼の心に重くのしかかった。" },
+            { english: "admit", japanese: "認めて…と言う", sentence: "He admitted his mistake.", sentence_ja: "彼は自分の間違いを認めた。" },
+            { english: "overwhelming", japanese: "大変な;圧倒的な", sentence: "The response was overwhelming.", sentence_ja: "反応は圧倒的（大変なもの）だった。" },
+            { english: "immediately", japanese: "すぐに", sentence: "Call me immediately.", sentence_ja: "すぐに私に電話して。" },
+            { english: "responsibility", japanese: "責任", sentence: "It is your responsibility.", sentence_ja: "それはあなたの責任だ。" },
+            { english: "part", japanese: "役割", sentence: "He played a key part.", sentence_ja: "彼は重要な役割を果たした。" },
+            { english: "shelter dog", japanese: "保護犬", sentence: "We adopted a shelter dog.", sentence_ja: "私たちは保護犬を引き取った。" },
+            { english: "effort", japanese: "努力", sentence: "It requires a lot of effort.", sentence_ja: "それは多大な努力を要する。" },
+            { english: "revisit", japanese: "を再び訪れる", sentence: "I want to revisit that city.", sentence_ja: "私はその都市を再び訪れたい。" },
+            { english: "persuade O to", japanese: "Oを説得して～させる", sentence: "I persuaded him to go.", sentence_ja: "私は彼を行くように説得した。" },
+            { english: "embarrassed", japanese: "困惑して", sentence: "I felt embarrassed by the mistake.", sentence_ja: "私はその間違いに困惑した。" },
+            { english: "skeptical", japanese: "懐疑的な", sentence: "She is skeptical about the plan.", sentence_ja: "彼女はその計画に懐疑的だ。" },
+            { english: "make up one's mind", japanese: "決心する", sentence: "I've made up my mind.", sentence_ja: "私は決心した。" },
+            { english: "content", japanese: "満足して", sentence: "He is content with his life.", sentence_ja: "彼は自分の人生に満足している。" },
+            { english: "regretful", japanese: "後悔して", sentence: "She looked regretful.", sentence_ja: "彼女は後悔しているようだった。" },
+            // Page 6 & others
+            { english: "overcome", japanese: "を克服する", sentence: "We can overcome any obstacle.", sentence_ja: "私たちはどんな障害も克服できる。" },
+            { english: "in conclusion", japanese: "結論として", sentence: "In conclusion, it was a success.", sentence_ja: "結論として、それは成功だった。" },
+            { english: "activate", japanese: "を活性化する", sentence: "Press the button to activate it.", sentence_ja: "それを活性化するためにボタンを押して。" },
+            { english: "cherish", japanese: "を大切にする", sentence: "I cherish our friendship.", sentence_ja: "私は私たちの友情を大切にしている。" },
+            { english: "allow O to", japanese: "Oが～することは可能とする", sentence: "This allows us to work faster.", sentence_ja: "これは私たちがより速く働くことを可能にする。" },
+            { english: "appreciate", japanese: "のすばらしさを認める", sentence: "I appreciate your help.", sentence_ja: "私はあなたの助け（のすばらしさ）に感謝している。" },
+            { english: "socialize with", japanese: "と社交的に交際する", sentence: "He likes to socialize with friends.", sentence_ja: "彼は友人と社交的に交際するのが好きだ。" },
+            { english: "prosperous", japanese: "豊かな;成功した", sentence: "They live a prosperous life.", sentence_ja: "彼らは豊かな生活を送っている。" },
+            { english: "match", japanese: "と合致する", sentence: "The color matches the curtains.", sentence_ja: "その色はカーテンと合致する。" },
+            { english: "replace", japanese: "に(取って)代わる", sentence: "Robots may replace humans.", sentence_ja: "ロボットは人間に取って代わるかもしれない。" },
+            { english: "painful", japanese: "つらい", sentence: "It was a painful memory.", sentence_ja: "それはつらい記憶だった。" },
+            { english: "social activities", japanese: "社交的活動", sentence: "She enjoys social activities.", sentence_ja: "彼女は社交的活動を楽しんでいる。" },
+            { english: "social club", japanese: "社交クラブ", sentence: "He joined a social club.", sentence_ja: "彼は社交クラブに入った。" },
+            { english: "in contrast", japanese: "対照的に", sentence: "In contrast, she liked it.", sentence_ja: "対照的に、彼女はそれを気に入った。" },
+            { english: "phrase", japanese: "表現", sentence: "That is a useful phrase.", sentence_ja: "それは役に立つ表現だ。" },
+            { english: "cope with", japanese: "に対処する", sentence: "He can cope with stress.", sentence_ja: "彼はストレスに対処できる。" },
+            { english: "get along with", japanese: "とうまくやっていく", sentence: "I get along with my neighbors.", sentence_ja: "私は隣人とうまくやっている。" },
+            { english: "boost", japanese: "活気づけるもの", sentence: "This will boost the economy.", sentence_ja: "これは経済を活気づけるだろう。" },
+            { english: "in addition", japanese: "加えて;さらに", sentence: "In addition, it is cheap.", sentence_ja: "加えて、それは安い。" },
+            { english: "fit", japanese: "健康な", sentence: "He exercises to keep fit.", sentence_ja: "彼は健康を保つために運動する。" },
+            { english: "nevertheless", japanese: "それにもかかわらず", sentence: "It rained; nevertheless, we went.", sentence_ja: "雨が降った、それにもかかわらず私たちは行った。" },
+            { english: "promote", japanese: "を促進する", sentence: "Diet promotes good health.", sentence_ja: "食事は健康を促進する。" },
+            // Page 9
+            { english: "conference", japanese: "会議", sentence: "The conference was held in Tokyo.", sentence_ja: "会議は東京で開催された。" },
+            { english: "confirm", japanese: "を確認する", sentence: "Please confirm your reservation.", sentence_ja: "予約を確認してください。" },
+            { english: "would-be", japanese: "志望の", sentence: "He is a would-be artist.", sentence_ja: "彼は芸術家志望だ。" },
+            { english: "deadline", japanese: "締切", sentence: "The deadline is tomorrow.", sentence_ja: "締切は明日だ。" },
+            { english: "take place", japanese: "発生する;行われる", sentence: "The event will take place soon.", sentence_ja: "イベントはまもなく行われる。" },
+            { english: "gathering", japanese: "集まり: 懇親会", sentence: "It was a family gathering.", sentence_ja: "それは家族の集まりだった。" },
+            { english: "venue", japanese: "開催地", sentence: "The venue is the city hall.", sentence_ja: "開催地は市役所だ。" },
+            { english: "fill", japanese: "を埋める", sentence: "Fill the glass with water.", sentence_ja: "グラスを水で埋めて。" },
+            { english: "narrow down", japanese: "を絞る", sentence: "We narrowed down the options.", sentence_ja: "私たちは選択肢を絞った。" },
+            { english: "participant", japanese: "参加者", sentence: "There were many participants.", sentence_ja: "多くの参加者がいた。" },
+            { english: "accordingly", japanese: "それにしたがって", sentence: "Please act accordingly.", sentence_ja: "それにしたがって行動してください。" },
+            { english: "look forward to", japanese: "を楽しみにする", sentence: "I look forward to meeting you.", sentence_ja: "私はあなたに会えるのを楽しみにしている。" },
+            { english: "representative", japanese: "代表者", sentence: "She is a class representative.", sentence_ja: "彼女はクラスの代表者だ。" },
+            { english: "facility", japanese: "施設", sentence: "It is a sports facility.", sentence_ja: "それはスポーツ施設だ。" },
+            { english: "reservation", japanese: "予約", sentence: "I made a hotel reservation.", sentence_ja: "私はホテルの予約をした。" },
+            { english: "address", japanese: "に取り組む", sentence: "We must address this issue.", sentence_ja: "私たちはこの問題に取り組まなければならない。" },
+            { english: "state", japanese: "と明確に述べる", sentence: "Please state your name.", sentence_ja: "名前を明確に述べてください。" },
+            { english: "refer to", japanese: "を参照する", sentence: "Refer to the map.", sentence_ja: "地図を参照して。" },
+            { english: "available", japanese: "利用可能である", sentence: "Tickets are available now.", sentence_ja: "チケットは今利用可能だ。" },
+            { english: "engage in", japanese: "に参加する", sentence: "He engaged in the discussion.", sentence_ja: "彼は議論に参加した。" },
+            { english: "attach", japanese: "を添付する", sentence: "I attached the file.", sentence_ja: "私はファイルを添付した。" },
+            { english: "moderator", japanese: "司会進行役", sentence: "She acted as the moderator.", sentence_ja: "彼女は司会進行役を務めた。" },
+            { english: "downward", japanese: "下向きに", sentence: "The trend is downward.", sentence_ja: "傾向は下向きだ。" },
+            { english: "arrange", japanese: "を配置する", sentence: "Arrange the chairs in a circle.", sentence_ja: "椅子を円形に配置して。" },
+            { english: "in total", japanese: "合計で", sentence: "We have ten people in total.", sentence_ja: "私たちは合計で10人いる。" },
+            { english: "row", japanese: "列", sentence: "Sit in the front row.", sentence_ja: "最前列に座って。" },
+            // Page 11
+            { english: "work part-time", japanese: "アルバイトをする", sentence: "I work part-time at a cafe.", sentence_ja: "私はカフェでアルバイトをしている。" },
+            { english: "casual", japanese: "何気ない", sentence: "It was a casual remark.", sentence_ja: "それは何気ない発言だった。" },
+            { english: "on one's way home", japanese: "帰宅途中に", sentence: "I met him on my way home.", sentence_ja: "私は帰宅途中に彼に会った。" },
+            { english: "stray cat", japanese: "野良猫", sentence: "I fed a stray cat.", sentence_ja: "私は野良猫に餌をやった。" },
+            { english: "surface", japanese: "表面に出てくる", sentence: "The truth surfaced later.", sentence_ja: "真実は後で表面に出てきた。" },
+            { english: "one day", japanese: "ある日", sentence: "One day, I saw a bird.", sentence_ja: "ある日、私は鳥を見た。" },
+            { english: "seemingly", japanese: "見たところ", sentence: "It was a seemingly easy task.", sentence_ja: "それは見たところ簡単な仕事だった。" },
+            { english: "take off", japanese: "を脱ぐ", sentence: "Take off your shoes.", sentence_ja: "靴を脱いで。" },
+            { english: "hurriedly", japanese: "急いで", sentence: "He left hurriedly.", sentence_ja: "彼は急いで去った。" },
+            { english: "care for", japanese: "の世話をする", sentence: "She cares for her mother.", sentence_ja: "彼女は母親の世話をしている。" },
+            { english: "recall", japanese: "を思い出す", sentence: "I recall his name.", sentence_ja: "私は彼の名前を思い出す。" },
+            { english: "barely", japanese: "ほとんど…ない", sentence: "I could barely hear him.", sentence_ja: "私は彼の声がほとんど聞こえなかった。" },
+            { english: "plead", japanese: "懇願する", sentence: "He pleaded for help.", sentence_ja: "彼は助けを懇願した。" },
+            { english: "at first", japanese: "最初は", sentence: "At first, I didn't like it.", sentence_ja: "最初は、私はそれが好きではなかった。" },
+            { english: "little by little", japanese: "少しずつ", sentence: "He improved little by little.", sentence_ja: "彼は少しずつ上達した。" },
+            { english: "spot", japanese: "を見つける", sentence: "I spotted a mistake.", sentence_ja: "私は間違いを見つけた。" },
+            { english: "distant", japanese: "遠い", sentence: "We are distant relatives.", sentence_ja: "私たちは遠い親戚だ。" },
+            { english: "badly injured", japanese: "ひどく怪我をした", sentence: "He was badly injured in the crash.", sentence_ja: "彼は事故でひどく怪我をした。" },
+            { english: "walk away", japanese: "立ち去る", sentence: "Don't just walk away.", sentence_ja: "ただ立ち去らないで。" },
+            { english: "wrap", japanese: "を包む", sentence: "Wrap the gift nicely.", sentence_ja: "贈り物をきれいに包んで。" },
+            { english: "vet", japanese: "獣医師", sentence: "Take the dog to the vet.", sentence_ja: "犬を獣医師に連れて行って。" },
+            { english: "without warning", japanese: "何の前触れもなく突然", sentence: "It stopped without warning.", sentence_ja: "それは何の前触れもなく突然止まった。" },
+            { english: "hesitate", japanese: "ためらう", sentence: "Don't hesitate to ask.", sentence_ja: "ためらわずに聞いて。" },
+            { english: "oddly", japanese: "奇妙なほどに", sentence: "It was oddly quiet.", sentence_ja: "それは奇妙なほどに静かだった。" },
+            { english: "distinctive", japanese: "独特な", sentence: "It has a distinctive smell.", sentence_ja: "それは独特な匂いがする。" },
+            { english: "time is up", japanese: "時間切れである", sentence: "Time is up, pens down.", sentence_ja: "時間切れです、ペンを置いて。" },
+            { english: "look up", japanese: "顔を上げる", sentence: "He looked up at the sky.", sentence_ja: "彼は空を見上げた（顔を上げた）。" },
+            { english: "wander", japanese: "さまよい歩く", sentence: "He wandered the streets.", sentence_ja: "彼は通りをさまよい歩いた。" },
+            { english: "drift", japanese: "漂う", sentence: "The boat drifted away.", sentence_ja: "ボートは漂って行った。" },
+            { english: "be gone", japanese: "いない", sentence: "He will be gone tomorrow.", sentence_ja: "彼は明日はいないだろう。" },
+            { english: "graduation", japanese: "卒業", sentence: "Congratulations on your graduation.", sentence_ja: "卒業おめでとう。" },
+            { english: "path", japanese: "小道", sentence: "Follow the path.", sentence_ja: "小道に従って。" },
+            { english: "murmur", japanese: "つぶやく", sentence: "He murmured something.", sentence_ja: "彼は何かをつぶやいた。" },
+            { english: "vanish", japanese: "消える", sentence: "The magician vanished.", sentence_ja: "手品師は消えた。" },
+            { english: "year after year", japanese: "毎年", sentence: "We go there year after year.", sentence_ja: "私たちは毎年そこへ行く。" },
+            { english: "no matter what", japanese: "何があっても", sentence: "I will do it no matter what.", sentence_ja: "私は何があってもそれをする。" },
+            // Page 14
+            { english: "prepare for", japanese: "の準備をする", sentence: "Prepare for the exam.", sentence_ja: "試験の準備をして。" },
+            { english: "passage", japanese: "文章", sentence: "Read the passage carefully.", sentence_ja: "文章を注意深く読んで。" },
+            { english: "below", japanese: "下に", sentence: "See the chart below.", sentence_ja: "下の図を見て。" },
+            { english: "behavior", japanese: "ふるまい;習性", sentence: "His behavior was strange.", sentence_ja: "彼のふるまいは奇妙だった。" },
+            { english: "outline", japanese: "概要", sentence: "Write an outline first.", sentence_ja: "最初に概要を書いて。" },
+            { english: "upright", japanese: "直立した", sentence: "Stand upright.", sentence_ja: "直立して立って。" },
+            { english: "wonder", japanese: "について疑問に思う", sentence: "I wonder why he is late.", sentence_ja: "私はなぜ彼が遅れているのか疑問に思う。" },
+            { english: "develop", japanese: "を発達させる", sentence: "Develop your skills.", sentence_ja: "あなたのスキルを発達させて。" },
+            { english: "smart", japanese: "賢い", sentence: "He is a smart boy.", sentence_ja: "彼は賢い少年だ。" },
+            { english: "support", japanese: "を支える", sentence: "The beams support the roof.", sentence_ja: "梁が屋根を支えている。" },
+            { english: "reach", japanese: "届く", sentence: "Can you reach the top shelf?", sentence_ja: "一番上の棚に届きますか？" },
+            { english: "take in", japanese: "を取り込む", sentence: "Plants take in sunlight.", sentence_ja: "植物は日光を取り込む。" },
+            { english: "balance", japanese: "のバランスをとる", sentence: "Balance work and life.", sentence_ja: "仕事と生活のバランスをとって。" },
+            { english: "firm", japanese: "しっかりした", sentence: "He has a firm handshake.", sentence_ja: "彼はしっかりした握手をする。" },
+            { english: "narrow", japanese: "細い", sentence: "The street is narrow.", sentence_ja: "通りは細い（狭い）。" },
+            { english: "tube", japanese: "管", sentence: "Water flows through the tube.", sentence_ja: "水は管を通って流れる。" },
+            { english: "nutrient", japanese: "栄養", sentence: "Soil contains nutrients.", sentence_ja: "土は栄養を含んでいる。" },
+            { english: "natural", japanese: "自然の", sentence: "It is a natural phenomenon.", sentence_ja: "それは自然の現象だ。" },
+            { english: "design", japanese: "デザイン;設計", sentence: "The design is modern.", sentence_ja: "そのデザインは現代的だ。" },
+            { english: "detect", japanese: "を感知する", sentence: "The sensor detects smoke.", sentence_ja: "センサーは煙を感知する。" },
+            { english: "pressure", japanese: "圧力", sentence: "The pressure is high.", sentence_ja: "圧力は高い。" },
+            { english: "effective", japanese: "効果的な", sentence: "It is an effective method.", sentence_ja: "それは効果的な方法だ。" },
+            { english: "structure", japanese: "構造", sentence: "The building has a strong structure.", sentence_ja: "その建物は強い構造を持っている。" },
+            { english: "damage", japanese: "損傷", sentence: "The storm caused damage.", sentence_ja: "嵐は損傷を引き起こした。" },
+            { english: "signal", japanese: "信号", sentence: "The light is a signal.", sentence_ja: "光は信号だ。" },
+            { english: "depending on", japanese: "によって", sentence: "Prices vary depending on quality.", sentence_ja: "価格は品質によって異なる。" },
+            { english: "stiff", japanese: "かたい", sentence: "My neck is stiff.", sentence_ja: "私の首はかたい（凝っている）。" },
+            { english: "strengthen", japanese: "を強化する", sentence: "Exercise strengthens muscles.", sentence_ja: "運動は筋肉を強化する。" },
+            { english: "trigger", japanese: "を引き起こす", sentence: "Smoke triggered the alarm.", sentence_ja: "煙が警報を引き起こした。" },
+            { english: "stem", japanese: "茎", sentence: "The flower has a long stem.", sentence_ja: "その花は長い茎を持っている。" },
+            { english: "fiber", japanese: "繊維", sentence: "Cotton is a fiber.", sentence_ja: "綿は繊維だ。" },
+            { english: "repair", japanese: "を修復する", sentence: "He repaired the car.", sentence_ja: "彼は車を修復した（修理した）。" },
+            { english: "recover", japanese: "回復する", sentence: "He recovered from illness.", sentence_ja: "彼は病気から回復した。" },
+            { english: "flexible", japanese: "柔軟な", sentence: "Rubber is flexible.", sentence_ja: "ゴムは柔軟だ。" },
+            { english: "root", japanese: "根", sentence: "The tree has deep roots.", sentence_ja: "その木は深い根を持っている。" },
+            { english: "play a role in", japanese: "で役割を果たす", sentence: "Diet plays a role in health.", sentence_ja: "食事は健康において役割を果たす。" },
+            { english: "technology", japanese: "技術", sentence: "Technology advances quickly.", sentence_ja: "技術は速く進歩する。" },
+            { english: "inspire", japanese: "を触発する", sentence: "His speech inspired me.", sentence_ja: "彼のスピーチは私を触発した。" },
+            { english: "engineer", japanese: "技術者", sentence: "He is a software engineer.", sentence_ja: "彼はソフトウェア技術者だ。" },
+            { english: "function", japanese: "機能する", sentence: "The machine functions well.", sentence_ja: "その機械はよく機能する。" },
+            { english: "examine", japanese: "を調査する", sentence: "Examine the evidence.", sentence_ja: "証拠を調査して。" },
+            { english: "safely", japanese: "安全に", sentence: "Drive safely.", sentence_ja: "安全に運転して。" },
+            { english: "detailed", japanese: "詳細な", sentence: "Give a detailed report.", sentence_ja: "詳細な報告をして。" },
+            { english: "overall", japanese: "全体の", sentence: "The overall cost is low.", sentence_ja: "全体のコストは低い。" },
+            { english: "stability", japanese: "安定性", sentence: "Economic stability is important.", sentence_ja: "経済の安定性は重要だ。" },
+            { english: "earthquake", japanese: "地震", sentence: "An earthquake occurred.", sentence_ja: "地震が発生した。" },
+            { english: "cell", japanese: "細胞", sentence: "The body is made of cells.", sentence_ja: "体は細胞でできている。" },
+            { english: "crack", japanese: "ひび", sentence: "There is a crack in the wall.", sentence_ja: "壁にひびがある。" },
+            { english: "react", japanese: "反応する", sentence: "He reacted quickly.", sentence_ja: "彼は素早く反応した。" },
+            { english: "dandelion", japanese: "タンポポ", sentence: "Dandelions are yellow flowers.", sentence_ja: "タンポポは黄色い花だ。" },
+            { english: "yet", japanese: "それにもかかわらず", sentence: "He is old, yet strong.", sentence_ja: "彼は年をとっている、それにもかかわらず強い。" },
+            { english: "rarely", japanese: "めったに…ない", sentence: "I rarely eat meat.", sentence_ja: "私はめったに肉を食べない。" },
+            { english: "closely", japanese: "注意して", sentence: "Listen closely.", sentence_ja: "注意して聞いて。" },
+            { english: "surprising", japanese: "驚くべき", sentence: "The result was surprising.", sentence_ja: "結果は驚くべきものだった。" },
+            { english: "vertical", japanese: "縦の", sentence: "Draw a vertical line.", sentence_ja: "縦の線を引いて。" },
+            { english: "useful", japanese: "有用な", sentence: "This tool is useful.", sentence_ja: "この道具は有用だ。" },
+            { english: "medical", japanese: "医療用の", sentence: "He needs medical attention.", sentence_ja: "彼は医療の手当てが必要だ。" },
+            { english: "inner", japanese: "内部の", sentence: "The inner circle is small.", sentence_ja: "内部の円は小さい。" },
+            { english: "base", japanese: "基部;根元", sentence: "The base of the statue.", sentence_ja: "像の基部（台座）。" },
+            { english: "respond", japanese: "反応する", sentence: "He responded to the question.", sentence_ja: "彼は質問に反応した（答えた）。" },
+            { english: "offer", japanese: "を提供する", sentence: "They offer good service.", sentence_ja: "彼らは良いサービスを提供する。" },
+            { english: "tiny", japanese: "小さな", sentence: "It is a tiny insect.", sentence_ja: "それは小さな昆虫だ。" },
+            { english: "solution", japanese: "解決策", sentence: "We found a solution.", sentence_ja: "私たちは解決策を見つけた。" },
+            { english: "create", japanese: "を創る", sentence: "Artists create art.", sentence_ja: "芸術家は芸術を創る。" },
+            { english: "shape", japanese: "形", sentence: "What shape is it?", sentence_ja: "それはどんな形ですか？" },
+            { english: "round", japanese: "丸い", sentence: "The earth is round.", sentence_ja: "地球は丸い。" },
+            { english: "slightly", japanese: "わずかに", sentence: "It is slightly different.", sentence_ja: "それはわずかに異なる。" },
+            { english: "absorb", japanese: "を吸収する", sentence: "Sponges absorb water.", sentence_ja: "スポンジは水を吸収する。" },
+            { english: "various", japanese: "さまざまな", sentence: "There are various reasons.", sentence_ja: "さまざまな理由がある。" },
+            { english: "climbing plant", japanese: "よじ登り植物", sentence: "Ivy is a climbing plant.", sentence_ja: "ツタはよじ登り植物だ。" },
+            { english: "object", japanese: "物体", sentence: "A UFO is an unidentified flying object.", sentence_ja: "UFOは未確認飛行物体だ。" },
+            { english: "remove", japanese: "を取り除く", sentence: "Remove the cover.", sentence_ja: "カバーを取り除いて。" },
+            { english: "tip", japanese: "先端", sentence: "The tip of the pen.", sentence_ja: "ペンの先端。" },
+            { english: "mention", japanese: "について言及する", sentence: "He mentioned your name.", sentence_ja: "彼はあなたの名前について言及した。" },
+            { english: "solid", japanese: "かたい", sentence: "Ice is solid water.", sentence_ja: "氷はかたい（固体の）水だ。" },
+            { english: "sticky", japanese: "ねばねばする", sentence: "Honey is sticky.", sentence_ja: "蜂蜜はねばねばする。" },
+            { english: "smooth", japanese: "なめらかな", sentence: "The surface is smooth.", sentence_ja: "表面はなめらかだ。" },
+            { english: "tightly", japanese: "しっかりと", sentence: "Hold on tightly.", sentence_ja: "しっかりとしがみついて。" },
+            { english: "spring", japanese: "バネ", sentence: "The mattress has springs.", sentence_ja: "マットレスにはバネが入っている。" },
+            { english: "artificial", japanese: "人工の", sentence: "It is artificial light.", sentence_ja: "それは人工の光だ。" },
+            { english: "stretch", japanese: "伸びる", sentence: "The rubber band stretches.", sentence_ja: "ゴムバンドは伸びる。" },
+            { english: "adaptable", japanese: "適応できる", sentence: "Humans are adaptable.", sentence_ja: "人間は適応できる。" },
+            { english: "fall", japanese: "倒れる", sentence: "The tree fell down.", sentence_ja: "木は倒れた。" },
+            { english: "sense", japanese: "を感知する", sentence: "I sense danger.", sentence_ja: "私は危険を感知する。" },
+            { english: "movement", japanese: "動き", sentence: "I saw a movement.", sentence_ja: "私は動きを見た。" },
+            { english: "hold on", japanese: "つかまる", sentence: "Hold on to the rail.", sentence_ja: "手すりにつかまって。" },
+            { english: "light", japanese: "軽い", sentence: "The bag is light.", sentence_ja: "そのバッグは軽い。" },
+            { english: "bamboo", japanese: "竹", sentence: "Pandas eat bamboo.", sentence_ja: "パンダは竹を食べる。" },
+            { english: "hollow", japanese: "空洞の", sentence: "The pipe is hollow.", sentence_ja: "パイプは空洞だ。" },
+            { english: "material", japanese: "材料", sentence: "Wood is a building material.", sentence_ja: "木は建築材料だ。" },
+            { english: "ring", japanese: "輪", sentence: "The tree has rings.", sentence_ja: "その木には（年）輪がある。" },
+            { english: "place", japanese: "を置く", sentence: "Place the book on the table.", sentence_ja: "本をテーブルに置いて。" },
+            { english: "regular", japanese: "一定の", sentence: "Take regular breaks.", sentence_ja: "一定の休憩をとって。" },
+            { english: "prevent", japanese: "を防ぐ", sentence: "Exercise prevents illness.", sentence_ja: "運動は病気を防ぐ。" },
+            { english: "bend", japanese: "曲がる", sentence: "The road bends here.", sentence_ja: "道路はここで曲がる。" },
+            { english: "connect", japanese: "をつなぐ", sentence: "Connect the cables.", sentence_ja: "ケーブルをつないで。" },
+            { english: "pattern", japanese: "模様", sentence: "Wait for a pattern to emerge.", sentence_ja: "模様（パターン）が現れるのを待って。" },
+            { english: "strength", japanese: "強さ", sentence: "He showed great strength.", sentence_ja: "彼は偉大な強さを見せた。" },
+            { english: "weight", japanese: "重さ", sentence: "The weight is 10kg.", sentence_ja: "重さは10kgだ。" },
+            { english: "remain", japanese: "のままでいる", sentence: "Please remain seated.", sentence_ja: "座ったままでいてください。" },
+            { english: "thick", japanese: "太い", sentence: "The rope is thick.", sentence_ja: "ロープは太い。" },
+            { english: "trunk", japanese: "幹", sentence: "The tree trunk is huge.", sentence_ja: "木の幹は巨大だ。" },
+            { english: "height", japanese: "高さ", sentence: "What is your height?", sentence_ja: "あなたの高さ（身長）は？" },
+            { english: "spread", japanese: "広がる", sentence: "The news spread quickly.", sentence_ja: "ニュースは素早く広がった。" },
+            { english: "underground", japanese: "地中で", sentence: "Worms live underground.", sentence_ja: "ミミズは地中で生きている。" },
+            { english: "firmly", japanese: "しっかりと", sentence: "Hold the handle firmly.", sentence_ja: "ハンドルをしっかりと握って。" },
+            // Page 17
+            { english: "trouble-free", japanese: "手間のかからない", sentence: "We want a trouble-free trip.", sentence_ja: "私たちは手間のかからない旅行を望んでいる。" },
+            { english: "for one thing", japanese: "1つには", sentence: "For one thing, it's too expensive.", sentence_ja: "1つには、それは高すぎる。" },
+            { english: "be aware (that)", japanese: "を意識している", sentence: "I am aware of the problem.", sentence_ja: "私はその問題を意識している。" },
+            { english: "disability", japanese: "障害", sentence: "He has a disability.", sentence_ja: "彼は障害を持っている。" },
+            { english: "touch screen", japanese: "タッチパネル", sentence: "Use the touch screen.", sentence_ja: "タッチパネルを使って。" },
+            { english: "visual impairment", japanese: "視覚障害", sentence: "She has a visual impairment.", sentence_ja: "彼女は視覚障害を持っている。" },
+            { english: "wheelchair", japanese: "車いす", sentence: "The ramp is for wheelchairs.", sentence_ja: "スロープは車いす用だ。" },
+            { english: "out of reach", japanese: "手が届かない", sentence: "The shelf is out of reach.", sentence_ja: "棚は手が届かない。" },
+            { english: "essay", japanese: "レポート", sentence: "Write an essay.", sentence_ja: "レポートを書いて。" },
+            { english: "tiresome", japanese: "面倒な", sentence: "The work is tiresome.", sentence_ja: "その仕事は面倒だ。" },
+            { english: "self-checkout", japanese: "セルフレジ", sentence: "I use the self-checkout.", sentence_ja: "私はセルフレジを使う。" },
+            { english: "enable O to", japanese: "Oが～するのを可能にする", sentence: "This enables us to fly.", sentence_ja: "これは私たちが飛ぶことを可能にする。" },
+            { english: "shop assistant", japanese: "店員", sentence: "Ask the shop assistant.", sentence_ja: "店員に聞いて。" },
+            { english: "a range of", japanese: "さまざまな", sentence: "They sell a range of products.", sentence_ja: "彼らはさまざまな製品を売っている。" },
+            { english: "security function", japanese: "セキュリティ機能", sentence: "The camera has a security function.", sentence_ja: "カメラにはセキュリティ機能がある。" },
+            { english: "transaction", japanese: "取引", sentence: "The transaction was completed.", sentence_ja: "取引は完了した。" },
+            { english: "scan", japanese: "をスキャンする", sentence: "Scan the barcode.", sentence_ja: "バーコードをスキャンして。" },
+            { english: "bag", japanese: "を袋に入れる", sentence: "Bag the groceries.", sentence_ja: "食料品を袋に入れて。" },
+            { english: "item", japanese: "商品", sentence: "How many items did you buy?", sentence_ja: "いくつの商品を買いましたか？" },
+            { english: "introduce", japanese: "を導入する", sentence: "They introduced a new system.", sentence_ja: "彼らは新しいシステムを導入した。" },
+            { english: "lane", japanese: "レーン", sentence: "Stay in your lane.", sentence_ja: "自分のレーン（車線）にとどまって。" },
+            { english: "employee", japanese: "従業員", sentence: "The company has many employees.", sentence_ja: "その会社は多くの従業員を抱えている。" },
+            { english: "traditional", japanese: "従来の", sentence: "It is a traditional custom.", sentence_ja: "それは従来の習慣だ。" },
+            { english: "take away", japanese: "を持ち去る", sentence: "Take away the trash.", sentence_ja: "ゴミを持ち去って。" },
+            { english: "model", japanese: "制度;システム", sentence: "It is a business model.", sentence_ja: "それはビジネスモデル（システム）だ。" },
+            { english: "supervise", japanese: "を管理する", sentence: "He supervises the team.", sentence_ja: "彼はチームを管理する。" },
+            { english: "retailer", japanese: "小売業者", sentence: "The retailer sells clothes.", sentence_ja: "その小売業者は服を売っている。" },
+            { english: "multiple", japanese: "多数の", sentence: "There are multiple choices.", sentence_ja: "多数の選択肢がある。" },
+            { english: "staffing cost", japanese: "人件費", sentence: "Staffing costs are high.", sentence_ja: "人件費は高い。" },
+            { english: "insight", japanese: "洞察", sentence: "He has deep insight.", sentence_ja: "彼は深い洞察を持っている。" },
+            { english: "consumer", japanese: "消費者", sentence: "Consumers want low prices.", sentence_ja: "消費者は低価格を望んでいる。" },
+            { english: "free up", japanese: "を解放する", sentence: "Free up some space.", sentence_ja: "スペースを解放して（空けて）。" },
+            { english: "register", japanese: "レジ", sentence: "Pay at the register.", sentence_ja: "レジで払って。" },
+            { english: "promising", japanese: "前途有望な", sentence: "He is a promising student.", sentence_ja: "彼は前途有望な学生だ。" },
+            { english: "stock", japanese: "を入れる", sentence: "Stock the shelves.", sentence_ja: "棚に商品を入れて。" },
+            { english: "shelf", japanese: "棚", sentence: "The book is on the shelf.", sentence_ja: "本は棚にある。" },
+            { english: "primary", japanese: "主要な", sentence: "The primary cause is unknown.", sentence_ja: "主要な原因は不明だ。" },
+            { english: "concern", japanese: "懸念", sentence: "It is a major concern.", sentence_ja: "それは大きな懸念だ。" },
+            { english: "retail chain", japanese: "小売チェーン", sentence: "It is a large retail chain.", sentence_ja: "それは大きな小売チェーンだ。" },
+            { english: "incident", japanese: "事件", sentence: "Report the incident.", sentence_ja: "事件を報告して。" },
+            { english: "maximize", japanese: "を最大限まで増やす", sentence: "Maximize your profit.", sentence_ja: "利益を最大限まで増やして。" },
+            { english: "trick", japanese: "をあざむく", sentence: "Don't try to trick me.", sentence_ja: "私をあざむこうとしないで。" },
+            { english: "accidental", japanese: "偶発的な", sentence: "It was accidental.", sentence_ja: "それは偶発的だった。" },
+            { english: "kiosk", japanese: "キオスク", sentence: "Buy a ticket at the kiosk.", sentence_ja: "キオスク（端末）でチケットを買って。" },
+            { english: "lose track of", japanese: "がわからなくなる", sentence: "I lost track of time.", sentence_ja: "私は時間がわからなくなった。" },
+            { english: "obscure", japanese: "を曖昧にする", sentence: "Clouds obscured the sun.", sentence_ja: "雲が太陽を（隠して）曖昧にした。" },
+            { english: "noticeable", japanese: "目立つ", sentence: "The difference is noticeable.", sentence_ja: "違いは目立つ。" },
+            { english: "implement", japanese: "を実施する", sentence: "Implement the plan.", sentence_ja: "計画を実施して。" },
+            { english: "layout", japanese: "配置", sentence: "Check the page layout.", sentence_ja: "ページの配置を確認して。" },
+            { english: "significant", japanese: "相当な", sentence: "It is a significant amount.", sentence_ja: "それは相当な量だ。" },
+            { english: "interactive", japanese: "双方向の", sentence: "It is an interactive game.", sentence_ja: "それは双方向の（対話的な）ゲームだ。" },
+            { english: "reduction", japanese: "減少", sentence: "There was a reduction in cost.", sentence_ja: "コストの減少があった。" },
+            { english: "purchase", japanese: "購入する", sentence: "I purchased a car.", sentence_ja: "私は車を購入した。" },
+            { english: "promotional", japanese: "販売促進の", sentence: "It is a promotional video.", sentence_ja: "それは販売促進のビデオだ。" },
+            { english: "flexibility", japanese: "柔軟性", sentence: "Flexibility is key.", sentence_ja: "柔軟性は鍵だ。" },
+            { english: "excessively", japanese: "過度に", sentence: "Don't eat excessively.", sentence_ja: "過度に食べないで。" },
+            { english: "queue", japanese: "列", sentence: "Join the queue.", sentence_ja: "列に並んで。" },
+            { english: "reduce", japanese: "を減らす", sentence: "Reduce waste.", sentence_ja: "無駄を減らして。" },
+            { english: "deal with", japanese: "を処理する", sentence: "Deal with the problem.", sentence_ja: "問題を処理して。" },
+            { english: "simultaneously", japanese: "同時に", sentence: "They spoke simultaneously.", sentence_ja: "彼らは同時に話した。" },
+            { english: "billion", japanese: "10億", sentence: "The population is over a billion.", sentence_ja: "人口は10億を超えている。" },
+            { english: "cashier", japanese: "レジ係", sentence: "Pay the cashier.", sentence_ja: "レジ係に払って。" },
+            { english: "fluid", japanese: "流動的な", sentence: "The situation is fluid.", sentence_ja: "状況は流動的だ。" },
+            { english: "preference", japanese: "好み", sentence: "What is your preference?", sentence_ja: "あなたの好みは何ですか？" },
+            { english: "seamless", japanese: "円滑な", sentence: "The transition was seamless.", sentence_ja: "移行は円滑だった。" },
+            { english: "purchasing power", japanese: "購買力", sentence: "They have high purchasing power.", sentence_ja: "彼らは高い購買力を持っている。" },
+            { english: "over time", japanese: "時が経てば", sentence: "It will improve over time.", sentence_ja: "それは時が経てば改善するだろう。" }
+        ];
+
+        // --- APP STATE ---
+        let selectedWords = [];
+        let currentWordIndex = 0;
+        let learningMode = 'word';
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let incorrectAnswers = [];
+        let voices = [];
+        let recognition;
+        let mediaRecorder;
+        let audioChunks = [];
+        let recordedAudioURL = null;
+
+        const els = {
+            setupSection: document.getElementById('setup-section'),
+            learningSection: document.getElementById('learning-section'),
+            testOptionsSection: document.getElementById('test-options-section'),
+            quizSection: document.getElementById('quiz-section'),
+            resultsSection: document.getElementById('results-section'),
+            wordList: document.getElementById('word-list'),
+            flashcardContainer: document.getElementById('flashcard-container'),
+            englishText: document.getElementById('english-text'),
+            japaneseWrapper: document.getElementById('japanese-wrapper'),
+            japaneseText: document.getElementById('japanese-text'),
+            progressIndicator: document.getElementById('progress-indicator'),
+            illustrationArea: document.getElementById('illustration-area'),
+            pronunciationFeedback: document.getElementById('pronunciation-feedback-container'),
+            micIcon: document.getElementById('mic-icon'),
+            recordingPlayer: document.getElementById('recording-player')
+        };
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWordList();
+            initSpeech();
+            switchSection('setup');
+        });
+
+        // --- FUNCTIONS ---
+        function renderWordList() {
+            els.wordList.innerHTML = '';
+            vocabularyData.forEach((word, index) => {
+                const div = document.createElement('div');
+                div.className = 'relative flex items-start p-3 bg-white border border-slate-200 rounded-lg hover:border-brand-300 transition-colors cursor-pointer group';
+                div.innerHTML = `
+                    <div class="flex items-center h-5">
+                        <input type="checkbox" class="word-checkbox" data-index="${index}">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label class="font-bold text-slate-800 block cursor-pointer group-hover:text-brand-600">${word.english}</label>
+                        <p class="text-slate-500 text-xs mt-1 cursor-pointer">${word.japanese}</p>
+                    </div>
+                `;
+                div.addEventListener('click', (e) => {
+                    if (e.target.type !== 'checkbox') {
+                        const cb = div.querySelector('input');
+                        cb.checked = !cb.checked;
+                    }
+                });
+                els.wordList.appendChild(div);
+            });
+        }
+
+        function switchSection(name) {
+            ['setupSection', 'learningSection', 'testOptionsSection', 'quizSection', 'resultsSection'].forEach(k => {
+                els[k].classList.add('hidden');
+                els[k].classList.remove('animate-fade-in');
+            });
+            const target = els[name + 'Section'];
+            target.classList.remove('hidden');
+            requestAnimationFrame(() => target.classList.add('animate-fade-in'));
+        }
+
+        function updateCard() {
+            const word = selectedWords[currentWordIndex];
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            
+            els.japaneseWrapper.classList.remove('opacity-100', 'translate-y-0');
+            els.japaneseWrapper.classList.add('opacity-0', 'translate-y-4');
+            els.pronunciationFeedback.innerHTML = '';
+            els.englishText.className = "text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight select-text";
+
+            if (mode === 'sentence' && word.sentence) {
+                els.illustrationArea.classList.remove('hidden');
+                // Simple highlight logic
+                const escapedWord = word.english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split(' ')[0]; // Match first word loosely
+                const regex = new RegExp(`(${escapedWord}\\w*)`, 'gi');
+                els.englishText.innerHTML = word.sentence.replace(regex, '<span class="text-brand-600 border-b-2 border-brand-200">$1</span>');
+                els.japaneseText.innerHTML = word.sentence_ja || word.japanese;
+                els.englishText.classList.remove('text-5xl');
+                els.englishText.classList.add('text-2xl', 'md:text-3xl');
+            } else {
+                els.illustrationArea.classList.add('hidden');
+                els.englishText.textContent = word.english;
+                els.japaneseText.textContent = word.japanese;
+            }
+
+            els.progressIndicator.textContent = `${currentWordIndex + 1} / ${selectedWords.length}`;
+            
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            prevBtn.disabled = currentWordIndex === 0;
+            nextBtn.disabled = currentWordIndex === selectedWords.length - 1;
+            prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+            nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+        }
+
+        function generateQuiz(count) {
+            const pool = [...selectedWords].sort(() => 0.5 - Math.random()).slice(0, count);
+            quizQuestions = pool.map(w => {
+                const correct = w.japanese;
+                const distractors = vocabularyData
+                    .filter(x => x.japanese !== correct)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3)
+                    .map(x => x.japanese);
+                return {
+                    q: w.english,
+                    correct,
+                    opts: [correct, ...distractors].sort(() => 0.5 - Math.random())
+                };
+            });
+            score = 0;
+            currentQuestionIndex = 0;
+            incorrectAnswers = [];
+            showQuizQuestion();
+            switchSection('quiz');
+        }
+
+        function showQuizQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-progress').textContent = `${currentQuestionIndex + 1}/${quizQuestions.length}`;
+            const optsEl = document.getElementById('quiz-options');
+            optsEl.innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+            document.getElementById('next-question-btn').classList.add('hidden');
+
+            q.opts.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option text-lg font-medium';
+                btn.textContent = opt;
+                btn.onclick = () => handleAnswer(btn, opt, q);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(btn, ans, q) {
+            if (document.querySelector('.quiz-option.correct')) return;
+
+            const isCorrect = ans === q.correct;
+            if (isCorrect) {
+                btn.classList.add('correct');
+                document.getElementById('feedback').innerHTML = '<span class="text-green-600"><i class="fas fa-check-circle"></i> 正解!</span>';
+                score++;
+            } else {
+                btn.classList.add('incorrect');
+                [...document.querySelectorAll('.quiz-option')].forEach(el => {
+                    if (el.textContent === q.correct) el.classList.add('correct');
+                });
+                document.getElementById('feedback').innerHTML = `<span class="text-red-500"><i class="fas fa-times-circle"></i> 正解: ${q.correct}</span>`;
+                incorrectAnswers.push({q: q.q, a: q.correct});
+            }
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function initSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    voices = window.speechSynthesis.getVoices();
+                };
+            }
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!window.SpeechRecognition) {
+                document.getElementById('record-btn').classList.add('btn-disabled');
+            }
+        }
+
+        function speakText(text) {
+            const u = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, ''));
+            u.lang = 'en-US';
+            u.rate = 0.9;
+            const v = voices.find(x => x.name.includes('Google US')) || voices.find(x => x.lang === 'en-US');
+            if (v) u.voice = v;
+            window.speechSynthesis.speak(u);
+        }
+
+        document.getElementById('select-all').onclick = () => document.querySelectorAll('.word-checkbox').forEach(c => c.checked = true);
+        document.getElementById('deselect-all').onclick = () => document.querySelectorAll('.word-checkbox').forEach(c => c.checked = false);
+        
+        document.getElementById('start-learning-btn').onclick = () => {
+            const checks = document.querySelectorAll('.word-checkbox:checked');
+            if (!checks.length) return alert('単語を選択してください');
+            selectedWords = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+            currentWordIndex = 0;
+            updateCard();
+            switchSection('learning');
+        };
+
+        document.getElementById('quick-test-btn').onclick = () => {
+            const checks = document.querySelectorAll('.word-checkbox:checked');
+            if (!checks.length) return alert('単語を選択してください');
+            selectedWords = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+            
+            const div = document.getElementById('test-choices');
+            div.innerHTML = '';
+            [10, 20, selectedWords.length].filter((v, i, a) => a.indexOf(v) === i && v <= selectedWords.length).sort((a,b)=>a-b).forEach(n => {
+                const b = document.createElement('button');
+                b.className = 'btn btn-primary w-24 h-24 flex flex-col items-center justify-center text-xl shadow-lg';
+                b.innerHTML = `<span class="font-bold text-3xl">${n}</span><span class="text-xs">問</span>`;
+                b.onclick = () => generateQuiz(n);
+                div.appendChild(b);
+            });
+            switchSection('testOptions');
+        };
+
+        els.flashcardContainer.onclick = () => {
+            els.japaneseWrapper.classList.toggle('opacity-0');
+            els.japaneseWrapper.classList.toggle('opacity-100');
+            els.japaneseWrapper.classList.toggle('translate-y-4');
+            els.japaneseWrapper.classList.toggle('translate-y-0');
+        };
+
+        document.getElementById('prev-btn').onclick = () => {
+            if (currentWordIndex > 0) { currentWordIndex--; updateCard(); }
+        };
+        document.getElementById('next-btn').onclick = () => {
+            if (currentWordIndex < selectedWords.length - 1) { currentWordIndex++; updateCard(); }
+        };
+        document.getElementById('speak-btn').onclick = (e) => {
+            e.stopPropagation();
+            speakText(els.englishText.textContent);
+        };
+
+        document.getElementById('record-btn').onclick = async (e) => {
+            e.stopPropagation();
+            if (!window.SpeechRecognition) return alert('このブラウザは音声認識をサポートしていません');
+            
+            if (recognition && recognition.started) {
+                recognition.stop();
+                if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/wav' });
+                    recordedAudioURL = URL.createObjectURL(blob);
+                    els.recordingPlayer.src = recordedAudioURL;
+                    document.getElementById('play-recording-btn').disabled = false;
+                    document.getElementById('play-recording-btn').classList.remove('btn-disabled');
+                    els.micIcon.classList.remove('recording');
+                    els.micIcon.className = 'fas fa-microphone text-2xl';
+                    stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorder.start();
+
+                recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.started = true;
+                els.micIcon.className = 'fas fa-stop text-2xl';
+                els.micIcon.classList.add('recording');
+                els.pronunciationFeedback.innerHTML = '<span class="text-brand-500 animate-pulse">Listening...</span>';
+
+                recognition.onresult = (ev) => {
+                    const transcript = ev.results[0][0].transcript;
+                    const target = els.englishText.textContent;
+                    
+                    const dist = (s, t) => {
+                        if (!s.length) return t.length;
+                        if (!t.length) return s.length;
+                        const arr = [];
+                        for (let i = 0; i <= t.length; i++) {
+                            arr[i] = [i];
+                            for (let j = 1; j <= s.length; j++) {
+                                arr[i][j] = Math.min(arr[i - 1][j] + 1, arr[i][j - 1] + 1, arr[i - 1][j - 1] + (s[j - 1].toLowerCase() === t[i - 1].toLowerCase() ? 0 : 1));
+                            }
+                        }
+                        return arr[t.length][s.length];
+                    };
+                    const d = dist(transcript, target);
+                    const max = Math.max(transcript.length, target.length);
+                    const score = Math.max(0, Math.round((1 - d / max) * 100));
+                    
+                    let msg = '', color = '';
+                    if (score > 80) { msg = 'Excellent!'; color = 'text-green-600'; }
+                    else if (score > 50) { msg = 'Good job!'; color = 'text-blue-500'; }
+                    else { msg = 'Try again'; color = 'text-red-500'; }
+                    
+                    els.pronunciationFeedback.innerHTML = `
+                        <div class="flex flex-col items-center">
+                            <span class="text-xs text-slate-400">You said: "${transcript}"</span>
+                            <span class="text-xl font-bold ${color}">${msg} (${score}%)</span>
+                        </div>
+                    `;
+                };
+                recognition.onend = () => {
+                    recognition.started = false;
+                    if (mediaRecorder.state === 'recording') mediaRecorder.stop();
+                };
+                recognition.start();
+
+            } catch (err) {
+                console.error(err);
+                alert('マイクへのアクセスを許可してください');
+            }
+        };
+
+        document.getElementById('play-recording-btn').onclick = (e) => {
+            e.stopPropagation();
+            els.recordingPlayer.play();
+        };
+
+        document.getElementById('back-to-learning-btn').onclick = () => switchSection('setup');
+        document.getElementById('back-to-setup-btn').onclick = () => switchSection('setup');
+        document.getElementById('back-to-home-btn').onclick = () => switchSection('setup');
+        document.getElementById('abort-test-btn').onclick = () => switchSection('setup');
+        
+        document.getElementById('next-question-btn').onclick = () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuizQuestion();
+            } else {
+                document.getElementById('score-percentage').textContent = Math.round(score / quizQuestions.length * 100) + '%';
+                document.getElementById('score-text').textContent = `${score} / ${quizQuestions.length} 正解`;
+                const list = document.getElementById('incorrect-answers-list');
+                list.innerHTML = '';
+                if (incorrectAnswers.length) {
+                    document.getElementById('incorrect-answers-container').classList.remove('hidden');
+                    incorrectAnswers.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = "bg-white p-3 rounded border border-red-100 text-sm";
+                        li.innerHTML = `<div class="font-bold text-slate-800">${item.q}</div><div class="text-red-500">正解: ${item.a}</div>`;
+                        list.appendChild(li);
+                    });
+                } else {
+                    document.getElementById('incorrect-answers-container').classList.add('hidden');
+                }
+                switchSection('results');
+            }
+        };
+
+        document.getElementById('start-test-btn').onclick = () => {
+            generateQuiz(Math.min(10, selectedWords.length));
+        };
+        
+        document.getElementById('restart-btn').onclick = () => switchSection('setup');
+
+        document.getElementById('download-pdf-btn').onclick = () => document.getElementById('pdf-modal').classList.remove('hidden');
+        document.getElementById('close-modal-btn').onclick = () => document.getElementById('pdf-modal').classList.add('hidden');
+        document.getElementById('close-modal-icon').onclick = () => document.getElementById('pdf-modal').classList.add('hidden');
+
+        const pdfActions = [
+            { id: 'download-list-btn', title: '単語リスト', content: (ws) => `<ul style="column-count:2; gap:40px;">${ws.map(w => `<li style="margin-bottom:10px;"><b>${w.english}</b>: ${w.japanese}</li>`).join('')}</ul>` },
+            { id: 'download-en-quiz-btn', title: '英単語テスト', content: (ws) => `<h2>問題</h2><ol>${ws.map(w => `<li style="margin-bottom:15px;">${w.japanese}: ______________</li>`).join('')}</ol><h2 style="page-break-before:always;">解答</h2><ol>${ws.map(w => `<li>${w.english}</li>`).join('')}</ol>` },
+            { id: 'download-ja-quiz-btn', title: '和訳テスト', content: (ws) => `<h2>問題</h2><ol>${ws.map(w => `<li style="margin-bottom:15px;">${w.english}: ______________</li>`).join('')}</ol><h2 style="page-break-before:always;">解答</h2><ol>${ws.map(w => `<li>${w.japanese}</li>`).join('')}</ol>` },
+            { id: 'download-mixed-quiz-btn', title: '混合テスト', content: (ws) => {
+                const shuf = [...ws].sort(()=>0.5-Math.random());
+                const qs = shuf.map(w => Math.random()>0.5 ? `${w.japanese}: ______________` : `${w.english}: ______________`);
+                const as = shuf.map((w,i) => qs[i].startsWith(w.japanese) ? w.english : w.japanese);
+                return `<h2>問題</h2><ol>${qs.map(q=>`<li style="margin-bottom:15px;">${q}</li>`).join('')}</ol><h2 style="page-break-before:always;">解答</h2><ol>${as.map(a=>`<li>${a}</li>`).join('')}</ol>`;
+            }},
+            { id: 'download-sentence-quiz-btn', title: '例文穴埋め', content: (ws) => {
+                const valid = ws.filter(w => w.sentence);
+                if (!valid.length) return '例文がありません';
+                return `<h2>問題</h2><ol>${valid.map(w => {
+                    const k = w.english.split(' ')[0].replace(/[^\w]/g,'');
+                    return `<li style="margin-bottom:15px;">${w.sentence.replace(new RegExp(k+'\\w*','i'), '_______')}<br><small>${w.sentence_ja||w.japanese}</small></li>`;
+                }).join('')}</ol><h2 style="page-break-before:always;">解答</h2><ol>${valid.map(w=>`<li>${w.english}</li>`).join('')}</ol>`;
+            }},
+            { id: 'download-sentence-mixed-quiz-btn', title: '例文実戦テスト', content: (ws) => {
+                const valid = ws.filter(w => w.sentence);
+                if (!valid.length) return '例文がありません';
+                const qs = [], as = [];
+                valid.sort(()=>0.5-Math.random()).forEach(w => {
+                    const k = w.english.split(' ')[0].replace(/[^\w]/g,'');
+                    if(Math.random()>0.5) {
+                        qs.push(`${w.sentence.replace(new RegExp(k+'\\w*','i'), '_______')}<br><small>${w.sentence_ja||w.japanese}</small>`);
+                        as.push(w.english);
+                    } else {
+                        qs.push(`${w.sentence.replace(new RegExp(`(${k}\\w*)`,'i'), '<u>$1</u>')}<br>下線部和訳: __________________`);
+                        as.push(w.japanese);
+                    }
+                });
+                return `<h2>問題</h2><ol>${qs.map(q=>`<li style="margin-bottom:15px;">${q}</li>`).join('')}</ol><h2 style="page-break-before:always;">解答</h2><ol>${as.map(a=>`<li>${a}</li>`).join('')}</ol>`;
+            }}
+        ];
+
+        pdfActions.forEach(act => {
+            document.getElementById(act.id).onclick = () => {
+                const checks = document.querySelectorAll('.word-checkbox:checked');
+                if (!checks.length) return alert('単語を選択してください');
+                const words = Array.from(checks).map(c => vocabularyData[c.dataset.index]);
+                const w = window.open('', '_blank');
+                w.document.write(`<html><head><title>${act.title}</title><style>body{font-family:sans-serif;margin:30px;}h2{border-bottom:1px solid #000;}</style></head><body><h1>${act.title}</h1>${act.content(words)}</body></html>`);
+                w.document.close();
+                setTimeout(() => w.print(), 500);
+            };
+        });
+
+    </script>
+</body>
+</html>
